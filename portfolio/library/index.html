@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse reusable instructional-design templates, interactions, prompts, code, resources, and experiments.">
+  <meta name="theme-color" content="#173a43">
+  <title>Learning Content Lab</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/site/reeder-design-favicon.svg">
+  <link rel="stylesheet" href="../css/phase1-frame.css">
+  <link rel="stylesheet" href="../css/hiring-support.css" data-hiring-support-styles>
+  <link rel="stylesheet" href="../css/experience-polish.css" data-experience-polish-styles>
+  <link rel="stylesheet" href="../css/final-stretch-system.css" data-final-stretch-styles>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/card-thumbnails.css">
+  <link rel="stylesheet" href="css/public-lab-theme.css">
+  <link rel="stylesheet" href="css/studio-tokens.css">
+  <link rel="stylesheet" href="css/studio-public.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="brand" href="../" aria-label="Back to Haley Reeder’s portfolio">
+        <span class="brand-mark" aria-hidden="true"><img src="../assets/site/content-lab-favicon.svg" alt=""></span>
+        <span>Back to portfolio</span>
+      </a>
+      <nav class="public-header-actions" aria-label="Main navigation">
+        <a class="public-nav-link" href="#library-heading">Browse library</a>
+        <button class="public-guide-button" type="button" data-public-guide-open aria-label="Open library guide" aria-controls="lab-guide" aria-expanded="false"><span class="guide-icon" aria-hidden="true">?</span><span class="guide-label">Guide</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="public-guide-scrim" data-public-guide-scrim hidden></div>
+  <aside class="public-guide-drawer" id="lab-guide" role="dialog" aria-modal="true" data-public-guide inert aria-hidden="true" aria-label="Learning Content Lab guide">
+    <div class="public-guide-drawer-header">
+      <div><p class="eyebrow">Visitor guide</p><h2>How to use the Lab</h2></div>
+      <button class="public-guide-close" type="button" data-public-guide-close aria-label="Close guide">×</button>
+    </div>
+    <p class="public-guide-intro">The Learning Content Lab is a public library of reusable instructional-design work: templates, interactions, prompts, job aids, code, frameworks, experiments, and other building blocks.</p>
+
+    <section class="public-guide-section">
+      <h3>Finding something useful</h3>
+      <ul class="public-guide-list">
+        <li><span>1</span><div><strong>Search naturally.</strong> Try a topic, tool, format, skill, or interaction type.</div></li>
+        <li><span>2</span><div><strong>Narrow it down.</strong> Filter by content type, tool, or tag when the library gets crowded.</div></li>
+        <li><span>3</span><div><strong>Open an item.</strong> Each item page can include a live preview, usage notes, reusable source files, and downloads.</div></li>
+      </ul>
+    </section>
+
+    <section class="public-guide-section">
+      <h3>What the status means</h3>
+      <div class="public-guide-legend">
+        <div><strong>Stable</strong><span>Ready to reuse, adapt, or share.</span></div>
+        <div><strong>Experimental</strong><span>Useful work that is still being tested or refined.</span></div>
+        <div><strong>Archived</strong><span>Kept for reference, but not actively maintained or recommended.</span></div>
+      </div>
+    </section>
+
+    <section class="public-guide-section">
+      <h3>Lab vs. portfolio</h3>
+      <p>The portfolio is the curated highlight reel. This Lab is the broader workbench: reusable pieces, experiments, templates, and practical building blocks that may never need a full case study.</p>
+    </section>
+  </aside>
+
+  <main>
+    <!-- Keep the Lab layout separate from the portfolio’s automatic first-section styling. -->
+    <div class="library-content">
+      <section class="hero">
+        <div class="page-shell hero-grid">
+          <div>
+            <p class="eyebrow">Haley Reeder's learning design library</p>
+            <h1>Ideas you can open, try, and make your own.</h1>
+            <p class="lede">Explore reusable learning interactions, templates, job aids, prompts, and experiments.</p>
+          </div>
+          <aside class="hero-note" aria-label="About this library">
+            <div class="hero-mascot-scene" aria-hidden="true">
+              <img class="hero-mascot" src="assets/site/mascot-wave.png" alt="" width="627" height="627">
+              <div class="hero-art"><img src="../assets/icons/pixel/portfolio-general/learning.webp" alt=""><img src="../assets/icons/pixel/portfolio-general/ideas.webp" alt=""><img src="../assets/icons/pixel/portfolio-general/tools.webp" alt=""></div>
+            </div>
+            <p class="hero-note-label">A place to explore the pieces</p>
+            <p>The portfolio tells the story of selected projects. This library holds the useful parts you can inspect and adapt.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="library-section" aria-labelledby="library-heading">
+        <div class="page-shell">
+          <div class="section-heading">
+            <div class="section-title-group">
+              <img class="section-accent" src="../assets/icons/pixel/portfolio-general/ideas.webp" alt="">
+              <div>
+              <p class="eyebrow">Browse the library</p>
+              <h2 id="library-heading">Explore the collection</h2>
+              </div>
+            </div>
+            <p id="results-count" class="results-count" aria-live="polite">Loading library…</p>
+          </div>
+
+          <div class="controls" aria-label="Library filters">
+            <div class="search-field">
+              <label for="library-search">Search</label>
+              <div class="search-input-wrap">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="library-search" type="search" placeholder="Search titles, tools, tags, formats…" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="filter-group filter-group-wide">
+              <span class="filter-label">Content type</span>
+              <div id="content-type-filters" class="filter-pills" role="group" aria-label="Filter by content type">
+                <button class="filter-pill is-active" type="button" data-value="all" aria-pressed="true">All</button>
+              </div>
+            </div>
+
+            <div class="filter-row">
+              <div class="select-field">
+                <label for="tool-filter">Tool</label>
+                <select id="tool-filter">
+                  <option value="all">All tools</option>
+                </select>
+              </div>
+              <div class="select-field">
+                <label for="tag-filter">Tag</label>
+                <select id="tag-filter">
+                  <option value="all">All tags</option>
+                </select>
+              </div>
+              <button id="clear-filters" class="clear-button" type="button">Clear filters</button>
+            </div>
+          </div>
+
+          <div id="load-error" class="notice notice-error" hidden role="alert">
+            <strong>The library could not be loaded.</strong>
+            <span>Try refreshing the page. If the problem continues, the library data may need validation.</span>
+          </div>
+
+          <div id="library-grid" class="library-grid" aria-live="polite"></div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <img class="empty-illustration" src="../assets/icons/pixel/portfolio-general/learning.webp" alt="">
+            <div><h3 id="empty-title">The collection is taking shape.</h3>
+            <p id="empty-copy">The first reusable projects will appear here soon.</p></div>
+          </div>
+
+          <noscript>
+            <div class="notice">JavaScript is required to browse and filter this library.</div>
+          </noscript>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <p><a href="../">Return to the portfolio</a></p>
+      <p>Reusable work, experiments, and building blocks.</p>
+    </div>
+  </footer>
+
+  <script src="../js/portfolio-motion.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/public-guide.js"></script>
+</body>
+</html>

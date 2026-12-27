@@ -43,6 +43,7 @@ PAGE_REGISTRY: dict[str, dict[str, object]] = {
     "microsoft-365-intelligence-workspace": {"label": "Microsoft 365 Intelligence Workspace", "path": "portfolio/projects/workflows/microsoft-365-intelligence-workspace/index.html"},
     "certification-reporting-automation": {"label": "Certification Reporting Automation", "path": "portfolio/projects/workflows/data-reporting/certification-reporting-automation/index.html"},
     "github-workflow": {"label": "Portfolio Creation and Management", "path": "portfolio/projects/github-workflow/index.html", "maintenance_note": "This is the Portfolio Creation and Management project under Developer Space. Its existing address is retained. The connection map and four site/Manager previews belong here; broader software content belongs on Developer Space."},
+    "library": {"label": "Learning Content Lab", "path": "portfolio/library/index.html", "maintenance_note": "Edit the public introduction here. Library Manager still owns individual item pages, previews and downloads."},
     "contact": {"label": "Contact", "path": "portfolio/contact/index.html"},
 }
 
