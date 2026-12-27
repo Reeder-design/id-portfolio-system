@@ -18,3 +18,7 @@ venv/
 # Local/editor files
 *.swp
 *.swo
+
+# Local Library Manager state
+.library-manager/
+content-library/library-manager/.runtime/

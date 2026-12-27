@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - "portfolio/**"
+      - "content-library/**"
       - "portfolio-data/**"
       - "portfolio-manager/**"
       - "templates/**"
@@ -96,6 +97,11 @@ jobs:
 
       - name: Install Portfolio Manager dependencies
         run: python -m pip install -r portfolio-manager/requirements.txt
+
+      - name: Check the integrated library and assembled portfolio
+        run: |
+          python scripts/check-integrated-library.py
+          python scripts/build-portfolio.py --output "$RUNNER_TEMP/portfolio-test"
 
       - name: Validate Portfolio Manager security and runtime
         run: |

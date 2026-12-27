@@ -52,7 +52,12 @@ def main() -> int:
     require(DEPLOY_WORKFLOW.exists(), "GitHub Pages deployment workflow is missing.", errors)
     if DEPLOY_WORKFLOW.exists():
         deploy = DEPLOY_WORKFLOW.read_text(encoding="utf-8")
-        require('path: "./portfolio"' in deploy, "GitHub Pages must upload only the public portfolio directory.", errors)
+        uploads = [line.strip() for line in deploy.splitlines() if line.strip().startswith("path:")]
+        require(uploads == ["path: ${{ runner.temp }}/portfolio-site"],
+                "Pages must upload only the assembled public folder.", errors)
+        require('scripts/build-portfolio.py --output "$RUNNER_TEMP/portfolio-site"' in deploy,
+                "Pages must use the reviewed portfolio and library build.", errors)
+        require('"content-library/**"' in deploy, "Library changes must trigger deployment.", errors)
         require('- main' in deploy, "GitHub Pages deployment must be limited to main.", errors)
         require('"portfolio/**"' in deploy, "Public portfolio changes must trigger deployment.", errors)
         require("actions/configure-pages@" in deploy and "actions/deploy-pages@" in deploy, "GitHub Pages deployment actions are incomplete.", errors)

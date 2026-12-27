@@ -1,13 +1,9 @@
-"""Check the local visitor catalog or compare a reviewed export before importing."""
+"""Validate the visitor-only data generated for the portfolio library."""
 from __future__ import annotations
 
-import argparse
-import difflib
 import json
 from pathlib import Path
 import re
-import subprocess
-from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,43 +59,6 @@ def validate(folder: Path) -> dict[str, str]:
     return documents
 
 
-def compare(folder: Path, apply: bool):
-    current = validate(LOCAL)
-    incoming = validate(folder.resolve(strict=True) / "library-data")
-    changes = [name for name in FILES if current[name] != incoming[name]]
-    for name in changes:
-        print("".join(difflib.unified_diff(current[name].splitlines(True), incoming[name].splitlines(True),
-                                           fromfile=name, tofile=f"reviewed/{name}")))
-    if not changes:
-        print("Portfolio matches the reviewed catalog.")
-        return
-    if not apply:
-        print("Comparison only. No files changed.")
-        return
-    relative = [str((LOCAL / name).relative_to(ROOT)) for name in FILES]
-    subprocess.run(["git", "ls-files", "--error-unmatch", "--", *relative], cwd=ROOT,
-                   check=True, stdout=subprocess.DEVNULL)
-    if subprocess.check_output(["git", "status", "--porcelain", "--", *relative], cwd=ROOT):
-        raise ValueError("Resolve local catalog edits before importing")
-    for name in changes:
-        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=LOCAL, delete=False) as tmp:
-            tmp.write(incoming[name])
-        Path(tmp.name).replace(LOCAL / name)
-    print("Updated the local catalog. Review the diff and run full validation.")
-
-
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--from-export", type=Path)
-    parser.add_argument("--apply", action="store_true")
-    args = parser.parse_args()
-    try:
-        if args.from_export:
-            compare(args.from_export, args.apply)
-        elif args.apply:
-            parser.error("--apply requires --from-export")
-        else:
-            validate(LOCAL)
-            print("Visitor catalog passed.")
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        parser.error(str(error))
+    validate(LOCAL)
+    print("Visitor catalog passed.")

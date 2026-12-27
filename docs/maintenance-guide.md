@@ -237,10 +237,16 @@ For routine portfolio content, use the in-app Manage/Create/Reference/Save & Pub
 
 ## Refresh the Content Library
 
-The visitor page at `portfolio/library/` uses approved card data. Portfolio Manager edits its introduction. Library Manager still owns individual items, previews, downloads and permanent links. A portfolio update does not publish changes in the other repository.
+Edit the introduction in Portfolio Manager. Use [Library Manager](../content-library/README.md) for resources, previews and downloads. Both managers use this repository. Each has its own login and checks. Only approved, public material belongs in item folders.
 
-1. In the Content Library repository, follow its maintenance guide to validate the sources and produce a new reviewed export. Keep it outside both repositories.
-2. On a portfolio review branch, run `python scripts/library_catalog.py --from-export ../reviewed-catalog` to see the changes. Review all visible text and addresses. Verify that each item page and download already works at its public address.
-3. Repeat the command with `--apply` only for an approved catalog. This updates only the two tracked visitor JSON files. It refuses local edits to those files. No item files or Manager data are imported.
-4. Run Full Validation. The existing public site check also validates the catalog. For a local preview use `python -m http.server 8000 --bind 127.0.0.1 --directory portfolio` and open the library path. Try the Guide, keyboard controls, search, filters and a return link.
-5. Review the changes through the normal branch workflow. If a released snapshot needs to be withdrawn, restore the last approved pair of JSON files in a reviewed change. Coordinate any removal from the source library separately.
+To preview the actual Pages output locally, use a new destination outside the checkout.
+
+```sh
+python scripts/check-integrated-library.py
+python scripts/build-portfolio.py --output ../portfolio-preview
+python -m http.server 8000 --bind 127.0.0.1 --directory ../portfolio-preview
+```
+
+Visit the library path on the local server. Check search, tags, a detail page, the back link and a download. The Pages workflow runs the SEO builder first and publishes only the assembled output. Files under `content-library/` stay outside that output unless the exporter selects them. Library updates go through Review & Publish on main. A failed export stops deployment.
+
+To withdraw a released item, use a reviewed change to restore the last approved item files, metadata, catalog and approval list together. Review any direct links and test the assembled site before publishing. Previously committed public files remain in Git history.
