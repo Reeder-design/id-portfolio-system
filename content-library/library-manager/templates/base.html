@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><% block title %>Library Manager<% endblock %></title>
+  <meta name="theme-color" content="#173a43">
+  <link rel="icon" type="image/svg+xml" href="[[ url_for('repo_file', filepath='assets/site/manager-favicon.svg') ]]">
+  <link rel="stylesheet" href="/static/manager.css">
+  <link rel="stylesheet" href="/static/phase7.css">
+  <link rel="stylesheet" href="[[ url_for('repo_file', filepath='css/studio-tokens.css') ]]">
+  <link rel="stylesheet" href="/static/manager-studio.css">
+</head>
+<body>
+  <header class="manager-header">
+    <div class="shell header-row">
+      <a class="brand" href="[[ url_for('library') ]]"><span class="brand-mark" aria-hidden="true"><img src="[[ url_for('repo_file', filepath='assets/site/manager-favicon.svg') ]]" alt=""></span><span>Library Manager</span></a>
+      <nav class="manager-nav" aria-label="Manager navigation">
+        <a class="manager-nav-link" href="[[ url_for('library') ]]" <% if request.path == '/library' or request.path.startswith('/items/') %>aria-current="page"<% endif %>>Your library</a>
+        <a class="manager-nav-link" href="[[ url_for('add_item') ]]" <% if request.path == '/add' %>aria-current="page"<% endif %>>Add item</a>
+        <a class="manager-nav-link publish-nav" href="[[ url_for('workspace_page') ]]" <% if request.path == '/workspace' %>aria-current="page"<% endif %>>Review &amp; publish<% if workspace_change_count %><span>[[ workspace_change_count ]]</span><% endif %></a>
+      </nav>
+      <div class="manager-header-actions">
+        <a class="preview-nav" href="[[ url_for('repo_file', filepath='index.html') ]]" target="_blank" rel="noopener">Public preview <span aria-hidden="true">↗</span></a>
+        <button type="button" class="guide-button" data-guide-open><span aria-hidden="true">?</span> Guide</button>
+        <form class="manager-lock-form" method="post" action="[[ url_for('logout') ]]"><input type="hidden" name="csrf_token" value="[[ csrf_token() ]]"><button class="manager-lock-button" type="submit">Lock</button></form>
+      </div>
+    </div>
+  </header>
+
+  <div class="guide-scrim" data-guide-scrim hidden></div>
+  <aside class="guide-drawer" data-guide-drawer aria-hidden="true" aria-label="Library Manager guide">
+    <div class="guide-drawer-header">
+      <div><p class="eyebrow">Tiny user guide</p><h2>Library Manager, in plain English</h2></div>
+      <button type="button" class="guide-close" data-guide-close aria-label="Close guide">×</button>
+    </div>
+    <p class="guide-intro">You should not need to remember Git, folders, file paths, or how the site is built. Just tell the Manager what the thing is.</p>
+    <ol class="guide-steps">
+      <li><span>1</span><div><strong>Add your project.</strong><p>Choose one file or one complete folder. The Manager handles the library copies behind the scenes.</p></div></li>
+      <li><span>2</span><div><strong>Check the suggestions.</strong><p>Title, format, tools, and preview behavior are guessed from the files. Change anything that looks wrong.</p></div></li>
+      <li><span>3</span><div><strong>Save locally and preview.</strong><p>Your changes stay on your computer. Preview the item or the whole library and keep editing until it feels right.</p></div></li>
+      <li><span>4</span><div><strong>Review &amp; Publish.</strong><p>The Manager validates the library, summarizes the batch, and only sends it to GitHub when you explicitly publish. Once it reaches <code>main</code>, the public Lab deployment updates automatically.</p></div></li>
+    </ol>
+    <div class="guide-tip"><strong>Rule of thumb:</strong> if a field feels technical, leave the smart suggestion alone unless you know you want something different.</div>
+    <div class="guide-tip soft"><strong>Public-safe reminder:</strong> anything you publish belongs in the public Learning Content Lab. Keep confidential or unsanitized work out of this repository.</div>
+    <a class="manager-settings-link" href="[[ url_for('change_password') ]]">Change Manager password →</a>
+  </aside>
+
+  <main class="shell manager-main">
+    <% with messages = get_flashed_messages(with_categories=true) %>
+      <% for category, message in messages %>
+        <div class="flash flash-[[ category ]]">[[ message ]]</div>
+      <% endfor %>
+    <% endwith %>
+    <% block content %><% endblock %>
+  </main>
+  <script src="/static/manager.js"></script>
+</body>
+</html>

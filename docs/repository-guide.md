@@ -309,4 +309,4 @@ The guiding principle is:
 
 ## Software spotlight maintenance
 
-Developer Space contains two managed project records: Portfolio Creation and Management and Code Block Composer. Their public pages, copy editors, assets, and custom interactions are mapped in [Developer Space maintenance](developer-space-maintenance.md). Content Library publishing remains a separate workflow in its own repository and Library Manager.
+Developer Space contains two managed project records: Portfolio Creation and Management and Code Block Composer. Their public pages, copy editors, assets, and custom interactions are mapped in [Developer Space maintenance](developer-space-maintenance.md). Library Manager prepares reusable items in this checkout. The combined Pages build publishes the reviewed library alongside the portfolio.

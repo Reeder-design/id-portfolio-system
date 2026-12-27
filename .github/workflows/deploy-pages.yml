@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "portfolio/**"
+      - "content-library/**"
       - "scripts/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
@@ -45,13 +46,16 @@ jobs:
       - name: Validate portfolio
         run: python scripts/check-site.py
 
+      - name: Assemble reviewed pages and library downloads
+        run: python scripts/build-portfolio.py --output "$RUNNER_TEMP/portfolio-site"
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload portfolio
         uses: actions/upload-pages-artifact@v4
         with:
-          path: "./portfolio"
+          path: ${{ runner.temp }}/portfolio-site
 
       - name: Deploy to GitHub Pages
         id: deployment

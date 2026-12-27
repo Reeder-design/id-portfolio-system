@@ -1,7 +1,7 @@
 "use strict";
 
-// Existing published item pages keep their addresses until their exports move.
-const itemRoot = "https://reeder-design.github.io/id-content-library/items/";
+// Resolve against the visitor page so previews and deployed subpaths work identically.
+const itemRoot = "items/";
 
 const state = {
   items: [],

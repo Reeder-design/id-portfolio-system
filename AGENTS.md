@@ -7,6 +7,7 @@ Maintain a professional, reliable, reusable portfolio system that is easy to upd
 
 ## Repository Structure
 - `portfolio/` — public website deployed to GitHub Pages
+- `content-library/` — local Library Manager, reviewed public item sources and release checks. Publish only through the combined portfolio build.
 - `portfolio-data/` — structured public-content source data, taxonomy, schemas, and version data
 - `portfolio-manager/` — authenticated local-only Flask application for Manage/Create/Reference/Hiring Guide/AI/publishing workflows
 - `templates/` — preview/reference scaffolds for brand-new work; never an overwrite or automatic page-generation source

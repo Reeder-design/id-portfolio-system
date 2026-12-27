@@ -69,6 +69,7 @@ def run_full_validation() -> tuple[bool, str]:
         ("Adversarial security/misuse", [sys.executable, "scripts/check-adversarial-security.py"]),
         ("Recovered security regression", [sys.executable, "scripts/check-security-recovery.py"]),
         ("Portfolio Manager security", [sys.executable, "scripts/check-portfolio-manager.py"]),
+        ("Integrated content library", [sys.executable, "scripts/check-integrated-library.py"]),
         ("Portfolio Manager runtime", [sys.executable, "scripts/check-portfolio-manager-runtime.py"]),
     ]
 
