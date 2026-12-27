@@ -7,6 +7,8 @@ from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
+import library_catalog
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE_ROOT = ROOT / "portfolio"
 
@@ -99,6 +101,11 @@ def main() -> int:
     if not SITE_ROOT.exists():
         print("ERROR: portfolio/ directory does not exist.")
         return 1
+
+    try:
+        library_catalog.validate(library_catalog.LOCAL)
+    except (OSError, ValueError) as exc:
+        errors.append(f"Visitor catalog failed validation: {exc}")
 
     for forbidden_part in FORBIDDEN_PATH_PARTS:
         matches = [path for path in SITE_ROOT.rglob("*") if forbidden_part in path.parts]

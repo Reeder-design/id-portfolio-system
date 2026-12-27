@@ -338,6 +338,7 @@
   };
 
   const BREADCRUMB_ROUTES = [
+    ['library', 'Learning Content Lab'],
     ['hiring-manager', 'Ask Haley'],
     ['about', 'About Me'],
     ['contact', 'Contact'],

@@ -119,6 +119,10 @@ def main() -> int:
     for label in (b"LMS Administration", b"Microlearning", b"Performance Support", b"Live Training", b"LMS Migration Experience", b"For Hiring Managers", b"Removed Content Archive"):
         require(label in content_manager.data, f"Manage Content must expose current area/page: {label.decode()}.", errors)
     require(b"Edit Demo Copy" not in content_manager.data, "Manage Content must not expose duplicate edit entry points for AI Evaluation.", errors)
+    require(b"Learning Content Lab" in content_manager.data, "Manage Content must list the library.", errors)
+    library_editor = client.get("/manage/pages/library")
+    require(library_editor.status_code == 200 and b"Learning Content Lab" in library_editor.data,
+            "The library page editor must be accessible.", errors)
     public_pages = {path.relative_to(ROOT).as_posix() for path in (ROOT / "portfolio").rglob("index.html")}
     registered_pages = {str(page["path"]) for page in PAGE_REGISTRY.values()}
     require(public_pages == registered_pages, f"Manager page registry must match current public pages: missing={sorted(public_pages - registered_pages)}, stale={sorted(registered_pages - public_pages)}", errors)

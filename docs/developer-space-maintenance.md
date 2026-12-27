@@ -46,4 +46,4 @@ The CBC example's heading defaults, content/feedback model, reset behavior, and 
 
 ## Content Library boundary
 
-The Content Library is maintained in `Reeder-design/id-content-library` with its own Library Manager. A portfolio project record or asset registration does not publish a library item. Reusable items need their own title, usage guidance, preview/source files or supporting links, thumbnail, and library validation. Do not copy private Manager data, credentials, company source files, or product internals into a public item.
+The portfolio owns the [visitor catalog](maintenance-guide.md#refresh-the-content-library) under `portfolio/library/`. The individual items are maintained in `Reeder-design/id-content-library` with its own Library Manager. A portfolio project record or asset registration does not publish a library item. Reusable items need their own title, usage guidance, preview/source files or supporting links, thumbnail, and library validation. Do not copy private Manager data, credentials, company source files, or product internals into a public item.

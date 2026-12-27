@@ -215,7 +215,7 @@ def manager_navigation(taxonomy: dict, projects: list[dict]) -> dict:
             return None
         return {"id": page_id, "label": page["label"], "preview": preview_url(page)}
 
-    standalone = [item for page_id in ("home", "about", "expertise", "hiring-manager", "contact") if (item := page_item(page_id))]
+    standalone = [item for page_id in ("home", "about", "expertise", "hiring-manager", "library", "contact") if (item := page_item(page_id))]
     structured_paths = {project.get("page_path") for project in projects}
     areas = []
     for category in taxonomy.get("categories", []):

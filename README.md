@@ -6,6 +6,8 @@
 
 **[Explore the portfolio →](https://reeder-design.github.io/id-portfolio-system/)** &nbsp;·&nbsp; **[Browse all projects →](https://reeder-design.github.io/id-portfolio-system/projects/)** &nbsp;·&nbsp; **[Ask Haley →](https://reeder-design.github.io/id-portfolio-system/hiring-manager/)**
 
+The [Learning Content Lab](portfolio/library/) brings reusable examples into the portfolio. See [how to refresh the public catalog](docs/maintenance-guide.md#refresh-the-content-library).
+
 ## A good place to start
 
 1. **Try a learning experience:** [interactive learning projects](https://reeder-design.github.io/id-portfolio-system/projects/instructional-design/interactive-learning/).

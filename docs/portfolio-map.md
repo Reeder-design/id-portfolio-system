@@ -47,8 +47,9 @@ These pages exist in the public site but are not represented by a structured pro
 
 - `portfolio/expertise/index.html`
 - `portfolio/hiring-manager/index.html`
+- `portfolio/library/index.html`
 - `portfolio/projects/ai-training-and-evaluation/rubric-demo/index.html`
 - `portfolio/projects/ai-training-and-evaluation/workflow-demo/index.html`
 - `portfolio/projects/instructional-design/interactive-learning/ai-integrations-in-learning/index.html`
 
-Total public HTML pages: **33**
+Total public HTML pages: **34**
